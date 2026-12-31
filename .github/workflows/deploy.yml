@@ -32,6 +32,30 @@ jobs:
       - uses: actions/checkout@v4
         if: env.FTP_SERVER != ''
 
+      # On a brand-new website the tracking file is missing. The server resets
+      # the connection when it is requested, which makes the upload step crash,
+      # so create an empty one first. An existing file is never replaced.
+      - name: Prepare first upload
+        if: env.FTP_SERVER != ''
+        env:
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_DIR: ${{ secrets.FTP_SERVER_DIR || './' }}
+        run: |
+          url="ftp://${FTP_SERVER}/${FTP_DIR#./}.ftp-deploy-sync-state.json"
+          code=0
+          curl -sS --max-time 30 -u "$FTP_USERNAME:$FTP_PASSWORD" -o /dev/null "$url" || code=$?
+          if [ "$code" = 0 ]; then
+            echo "Tracking file found."
+          elif [ "$code" = 78 ]; then
+            echo "First upload: creating an empty tracking file."
+            echo '{"description":"Tracks deployed files. Do not delete.","version":"1.0.0","generatedTime":0,"data":[]}' > "$RUNNER_TEMP/state.json"
+            curl -sS --max-time 30 -u "$FTP_USERNAME:$FTP_PASSWORD" -T "$RUNNER_TEMP/state.json" "$url"
+          else
+            echo "::error::Could not check the FTP server (curl exit code $code)."
+            exit 1
+          fi
+
       - name: Upload over FTP
         if: env.FTP_SERVER != ''
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
