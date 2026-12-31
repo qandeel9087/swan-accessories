@@ -19,7 +19,7 @@ define('SITE_INSTAGRAM_URL', 'https://www.instagram.com/swanaccessories.pk/');
 
 // Change this immediately after first login: admin/login.php
 define('ADMIN_USERNAME', 'admin');
-// Default password: SwanAdmin123  (change via ADMIN_PASSWORD_HASH below)
+// Set the real hash only in config.php on the server. Never write the password here.
 define('ADMIN_PASSWORD_HASH', '$2y$10$ymbBtYEh8J9Dtr5K1lfuheBlTME.ptd2DDOFsTYYSgr/Y8Hdtf7ke');
 
 define('BASE_PATH', dirname(__DIR__));
