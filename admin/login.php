@@ -11,8 +11,8 @@ $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $username = trim($_POST['username'] ?? '');
     $password = $_POST['password'] ?? '';
-    if ($username === ADMIN_USERNAME && password_verify($password, ADMIN_PASSWORD_HASH)) {
-        $_SESSION['is_admin'] = true;
+    if ($username === ADMIN_USERNAME && password_verify($password, admin_password_hash())) {
+        start_admin_session();
         header('Location: ./');
         exit;
     }

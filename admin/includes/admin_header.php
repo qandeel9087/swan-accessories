@@ -17,6 +17,7 @@
       <a href="./" class="<?= ($activeNav ?? '') === 'dashboard' ? 'active' : '' ?>">Dashboard</a>
       <a href="orders" class="<?= ($activeNav ?? '') === 'orders' ? 'active' : '' ?>">Orders</a>
       <a href="products" class="<?= ($activeNav ?? '') === 'products' ? 'active' : '' ?>">Products</a>
+      <a href="change-password" class="<?= ($activeNav ?? '') === 'password' ? 'active' : '' ?>">Change Password</a>
       <a href="../" target="_blank">View Site &rarr;</a>
       <form action="logout" method="post" class="admin-logout">
         <button type="submit">Log out</button>
