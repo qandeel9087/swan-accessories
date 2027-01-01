@@ -26,13 +26,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Admin Login — <?= SITE_NAME ?></title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="<?= e(asset_url('assets/images/favicon.svg')) ?>">
 <link rel="stylesheet" href="<?= e(asset_url('assets/css/style.css')) ?>">
 </head>
 <body>
 <div class="login-wrap">
   <div class="login-card">
     <div style="text-align:center; margin-bottom:24px;">
-      <span class="brand-mark">Swan</span> <span class="brand-sub">Admin</span>
+      <?php readfile(__DIR__ . '/../includes/logo.svg'); ?>
+      <span class="brand-sub">Admin</span>
     </div>
     <?php if ($error): ?>
       <div class="alert alert-error" style="margin:0 0 18px;"><?= e($error) ?></div>

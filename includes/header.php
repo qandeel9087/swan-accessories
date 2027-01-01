@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="<?= e(asset_url('assets/images/favicon.svg')) ?>">
 <link rel="stylesheet" href="<?= e(asset_url('assets/css/style.css')) ?>">
 </head>
 <body>
@@ -21,7 +22,7 @@
   </div>
   <div class="header-inner">
     <a class="brand" href="<?= $basePath ?? '' ?>/home">
-      <span class="brand-mark">Swan</span><span class="brand-sub">Accessories</span>
+      <?php readfile(__DIR__ . '/logo.svg'); ?>
     </a>
     <nav class="main-nav" id="mainNav">
       <a href="<?= $basePath ?? '' ?>/home">Home</a>

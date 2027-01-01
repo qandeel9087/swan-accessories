@@ -3,7 +3,7 @@
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-col footer-brand">
-      <span class="brand-mark">Swan</span><span class="brand-sub">Accessories</span>
+      <?php readfile(__DIR__ . '/logo.svg'); ?>
       <p><?= e(SITE_TAGLINE) ?></p>
       <div class="social-row">
         <a href="<?= e(whatsapp_link('Hi! I have a question about a product.')) ?>" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">

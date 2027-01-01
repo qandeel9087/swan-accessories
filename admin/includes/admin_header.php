@@ -7,12 +7,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="<?= e(asset_url('assets/images/favicon.svg')) ?>">
 <link rel="stylesheet" href="<?= e(asset_url('assets/css/style.css')) ?>">
 </head>
 <body class="admin-body">
 <div class="admin-shell">
   <aside class="admin-sidebar">
-    <div class="admin-brand"><span class="brand-mark">Swan</span><span class="brand-sub">Admin</span></div>
+    <div class="admin-brand"><?php readfile(__DIR__ . '/../../includes/logo.svg'); ?><span class="brand-sub">Admin</span></div>
     <nav>
       <a href="./" class="<?= ($activeNav ?? '') === 'dashboard' ? 'active' : '' ?>">Dashboard</a>
       <a href="orders" class="<?= ($activeNav ?? '') === 'orders' ? 'active' : '' ?>">Orders</a>
